@@ -7,42 +7,45 @@
   <style>
     body {
       margin: 0;
-      padding: 16px;
+      padding: 0 16px 24px;
       font-family: system-ui, sans-serif;
       background: #111;
       color: #eee;
     }
-    .nav-scroll {
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
       display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      overflow-x: auto;
-      white-space: nowrap;
-      padding-bottom: 12px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid #2a2a2a;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
+      padding: 14px 16px;
+      margin: 0 -16px 20px;
+      background: rgba(17, 17, 17, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid #262626;
     }
-    .nav-scroll::-webkit-scrollbar {
-      display: none;
-    }
-    .nav-scroll button {
-      background: none;
-      border: none;
-      color: #777;
-      font-size: 1.75rem;
+    .sticky-header h1 {
+      margin: 0;
+      font-size: 1.5rem;
       font-weight: 700;
-      cursor: pointer;
-      padding: 4px 8px;
-      border-radius: 8px;
-      transition: color 0.15s, background 0.15s;
+      line-height: 1.2;
     }
-    .nav-scroll button:hover {
-      color: #bbb;
-    }
-    .nav-scroll button.active {
+    .album-select {
+      background: #1e1e1e;
       color: #fff;
-      background: #222;
+      border: 1px solid #383838;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .album-select:focus {
+      outline: 2px solid #666;
+      outline-offset: 2px;
     }
     .grid {
       column-width: 280px;
@@ -59,7 +62,11 @@
   </style>
 </head>
 <body>
-  <nav class="nav-scroll" id="nav"></nav>
+  <header class="sticky-header">
+    <h1 id="current-title">Photos</h1>
+    <select class="album-select" id="album-select" aria-label="Choose album"></select>
+  </header>
+
   <div class="grid" id="gallery"></div>
 
   <script>
@@ -252,17 +259,26 @@
     "Sicily/IMG_4249.JPG"
   ]
 };
-    const nav = document.getElementById("nav");
+    const titleEl = document.getElementById("current-title");
+    const selectEl = document.getElementById("album-select");
     const gallery = document.getElementById("gallery");
     const albumNames = Object.keys(albums);
 
-    function loadAlbum(name) {
-      Array.from(nav.children).forEach(btn => {
-        btn.classList.toggle("active", btn.textContent === name);
-      });
+    albumNames.forEach(name => {
+      const option = document.createElement("option");
+      option.value = name;
+      option.textContent = name;
+      selectEl.appendChild(option);
+    });
+
+    function loadAlbum(name, scrollToTop = false) {
+      if (!albums[name]) return;
+      titleEl.textContent = name;
+      document.title = `${name} — Photo Gallery`;
+      selectEl.value = name;
 
       gallery.innerHTML = "";
-      (albums[name] || []).forEach(src => {
+      albums[name].forEach(src => {
         const img = document.createElement("img");
         img.src = src;
         img.alt = src;
@@ -271,17 +287,17 @@
       });
 
       history.replaceState(null, "", "#" + encodeURIComponent(name));
+      if (scrollToTop) {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
     }
 
-    albumNames.forEach(name => {
-      const btn = document.createElement("button");
-      btn.textContent = name;
-      btn.addEventListener("click", () => loadAlbum(name));
-      nav.appendChild(btn);
+    selectEl.addEventListener("change", () => {
+      loadAlbum(selectEl.value, true);
     });
 
     const initial = decodeURIComponent(location.hash.slice(1));
-    loadAlbum(albums[initial] ? initial : albumNames[0]);
+    loadAlbum(albums[initial] ? initial : albumNames[0], false);
   </script>
 </body>
 </html>
