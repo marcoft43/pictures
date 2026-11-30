@@ -18,8 +18,7 @@
       z-index: 100;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      justify-content: flex-start;
       padding: 14px 16px;
       margin: 0 -16px 20px;
       background: rgba(17, 17, 17, 0.92);
@@ -27,21 +26,16 @@
       -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid #262626;
     }
-    .sticky-header h1 {
-      margin: 0;
-      font-size: 1.5rem;
-      font-weight: 700;
-      line-height: 1.2;
-    }
     .album-select {
       background: #1e1e1e;
       color: #fff;
       border: 1px solid #383838;
       border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 1rem;
-      font-weight: 600;
+      padding: 8px 14px;
+      font-size: 1.15rem;
+      font-weight: 700;
       cursor: pointer;
+      max-width: 100%;
     }
     .album-select:focus {
       outline: 2px solid #666;
@@ -63,7 +57,6 @@
 </head>
 <body>
   <header class="sticky-header">
-    <h1 id="current-title">Photos</h1>
     <select class="album-select" id="album-select" aria-label="Choose album"></select>
   </header>
 
@@ -71,214 +64,272 @@
 
   <script>
     const albums = {
-  "Côte d'Azur": [
-    "Nice/IMG_6183.JPG",
-    "Nice/IMG_6198.JPG",
-    "Nice/IMG_6232.JPG",
-    "Nice/IMG_6236.JPG",
-    "Nice/IMG_6298.JPG",
-    "Nice/IMG_6318.JPG",
-    "Nice/IMG_6361.JPG",
-    "Nice/IMG_6428.JPG",
-    "Nice/IMG_6589.JPG",
-    "Nice/IMG_6603.JPG",
-    "Nice/IMG_6641.JPG",
-    "Nice/IMG_6668.JPG",
-    "Nice/IMG_6703.JPG",
-    "Nice/IMG_6741.JPG",
-    "Nice/IMG_6746.JPG",
-    "Nice/IMG_6758.JPG",
-    "Nice/IMG_6773.JPG",
-    "Nice/IMG_6801.JPG",
-    "Nice/IMG_6812.JPG",
-    "Nice/IMG_6821.JPG",
-    "Nice/IMG_6908.JPG",
-    "Nice/IMG_6910.JPG",
-    "Nice/IMG_6916.JPG",
-    "Nice/IMG_6923.JPG",
-    "Nice/IMG_6927.JPG",
-    "Nice/IMG_6930.JPG",
-    "Nice/IMG_6931.JPG",
-    "Nice/IMG_6953.JPG",
-    "Nice/IMG_6965.JPG",
-    "Nice/IMG_6976.JPG",
-    "Nice/IMG_6984.JPG",
-    "Nice/IMG_6994.JPG",
-    "Nice/IMG_7001.JPG",
-    "Nice/IMG_7012.JPG",
-    "Nice/IMG_7024.JPG",
-    "Nice/IMG_7097.JPG",
-    "Nice/IMG_7103.JPG",
-    "Nice/IMG_7110.JPG",
-    "Nice/IMG_7126.JPG",
-    "Nice/IMG_7131.JPG",
-    "Nice/IMG_7139.JPG",
-    "Nice/IMG_7143.JPG",
-    "Nice/IMG_7170.JPG",
-    "Nice/IMG_7173.JPG",
-    "Nice/IMG_7218.JPG",
-    "Nice/IMG_7231.JPG",
-    "Nice/IMG_7241.JPG",
-    "Nice/IMG_7244.JPG",
-    "Nice/IMG_7258.JPG",
-    "Nice/IMG_7266.JPG",
-    "Nice/IMG_7278.JPG",
-    "Nice/IMG_7318.JPG",
-    "Nice/IMG_7359.JPG",
-    "Nice/IMG_7367.JPG",
-    "Nice/IMG_7386.JPG",
-    "Nice/IMG_7388.JPG",
-    "Nice/IMG_7426.JPG",
-    "Nice/IMG_7436.JPG",
-    "Nice/IMG_7439.JPG",
-    "Nice/IMG_7446.JPG",
-    "Nice/IMG_7455.JPG",
-    "Nice/IMG_7466.JPG",
-    "Nice/IMG_7468.JPG",
-    "Nice/IMG_7478.JPG",
-    "Nice/IMG_7482.JPG",
-    "Nice/IMG_7521.JPG",
-    "Nice/IMG_7526.JPG",
-    "Nice/IMG_7533.JPG",
-    "Nice/IMG_7536.JPG",
-    "Nice/IMG_7541.JPG",
-    "Nice/IMG_7549.JPG",
-    "Nice/IMG_7556.JPG",
-    "Nice/IMG_7559.JPG",
-    "Nice/IMG_7566.JPG",
-    "Nice/IMG_7567.JPG",
-    "Nice/IMG_7572.JPG",
-    "Nice/IMG_7579.JPG",
-    "Nice/IMG_7617.JPG",
-    "Nice/IMG_7658.JPG",
-    "Nice/IMG_7662.JPG",
-    "Nice/IMG_7692.JPG",
-    "Nice/IMG_7746.JPG",
-    "Nice/IMG_7753.JPG"
-  ],
-  "Sicily": [
-    "Sicily/IMG_1952.JPG",
-    "Sicily/IMG_1964.JPG",
-    "Sicily/IMG_2011.JPG",
-    "Sicily/IMG_2026.JPG",
-    "Sicily/IMG_2071.JPG",
-    "Sicily/IMG_2123.JPG",
-    "Sicily/IMG_2194.JPG",
-    "Sicily/IMG_2215.JPG",
-    "Sicily/IMG_2232.JPG",
-    "Sicily/IMG_2274.JPG",
-    "Sicily/IMG_2304.JPG",
-    "Sicily/IMG_2313.JPG",
-    "Sicily/IMG_2323.JPG",
-    "Sicily/IMG_2378.JPG",
-    "Sicily/IMG_2379.JPG",
-    "Sicily/IMG_2577.JPG",
-    "Sicily/IMG_2626.JPG",
-    "Sicily/IMG_2685.JPG",
-    "Sicily/IMG_2738.JPG",
-    "Sicily/IMG_2752.JPG",
-    "Sicily/IMG_2754.JPG",
-    "Sicily/IMG_2782.JPG",
-    "Sicily/IMG_2851.JPG",
-    "Sicily/IMG_2866.JPG",
-    "Sicily/IMG_2962.JPG",
-    "Sicily/IMG_2987.JPG",
-    "Sicily/IMG_2990.JPG",
-    "Sicily/IMG_2992.JPG",
-    "Sicily/IMG_3002.JPG",
-    "Sicily/IMG_3023.JPG",
-    "Sicily/IMG_3117.JPG",
-    "Sicily/IMG_3123.JPG",
-    "Sicily/IMG_3160.JPG",
-    "Sicily/IMG_3236.JPG",
-    "Sicily/IMG_3329.JPG",
-    "Sicily/IMG_3337.JPG",
-    "Sicily/IMG_3364.JPG",
-    "Sicily/IMG_3406.JPG",
-    "Sicily/IMG_3449.JPG",
-    "Sicily/IMG_3503.JPG",
-    "Sicily/IMG_3524.JPG",
-    "Sicily/IMG_3571.JPG",
-    "Sicily/IMG_3593.JPG",
-    "Sicily/IMG_3597.JPG",
-    "Sicily/IMG_3614.JPG",
-    "Sicily/IMG_3617.JPG",
-    "Sicily/IMG_3648.JPG",
-    "Sicily/IMG_3649.JPG",
-    "Sicily/IMG_3663.JPG",
-    "Sicily/IMG_3704.JPG",
-    "Sicily/IMG_3719.JPG",
-    "Sicily/IMG_3722.JPG",
-    "Sicily/IMG_3725.JPG",
-    "Sicily/IMG_3737.JPG",
-    "Sicily/IMG_3746.JPG",
-    "Sicily/IMG_3748.JPG",
-    "Sicily/IMG_3752.JPG",
-    "Sicily/IMG_3753.JPG",
-    "Sicily/IMG_3759.JPG",
-    "Sicily/IMG_3761.JPG",
-    "Sicily/IMG_3766.JPG",
-    "Sicily/IMG_3771.JPG",
-    "Sicily/IMG_3810.JPG",
-    "Sicily/IMG_3872.JPG",
-    "Sicily/IMG_3922.JPG",
-    "Sicily/IMG_3930.JPG",
-    "Sicily/IMG_3935.JPG",
-    "Sicily/IMG_3938.JPG",
-    "Sicily/IMG_3960.JPG",
-    "Sicily/IMG_3964.JPG",
-    "Sicily/IMG_3966.JPG",
-    "Sicily/IMG_3971.JPG",
-    "Sicily/IMG_3984.JPG",
-    "Sicily/IMG_3989.JPG",
-    "Sicily/IMG_4010.JPG",
-    "Sicily/IMG_4012.JPG",
-    "Sicily/IMG_4019.JPG",
-    "Sicily/IMG_4030.JPG",
-    "Sicily/IMG_4042.JPG",
-    "Sicily/IMG_4058.JPG",
-    "Sicily/IMG_4062.JPG",
-    "Sicily/IMG_4097.JPG",
-    "Sicily/IMG_4101.JPG",
-    "Sicily/IMG_4127.JPG",
-    "Sicily/IMG_4134.JPG",
-    "Sicily/IMG_4142.JPG",
-    "Sicily/IMG_4156.JPG",
-    "Sicily/IMG_4159.JPG",
-    "Sicily/IMG_4162.JPG",
-    "Sicily/IMG_4164.JPG",
-    "Sicily/IMG_4166.JPG",
-    "Sicily/IMG_4171.JPG",
-    "Sicily/IMG_4172.JPG",
-    "Sicily/IMG_4185.JPG",
-    "Sicily/IMG_4201.JPG",
-    "Sicily/IMG_4205.JPG",
-    "Sicily/IMG_4209.JPG",
-    "Sicily/IMG_4237.JPG",
-    "Sicily/IMG_4248.JPG",
-    "Sicily/IMG_4249.JPG"
-  ]
+  "Beijing": {
+    "label": "Beijing - Canon EOS R10",
+    "photos": [
+      "Beijing/IMG_4459.JPG",
+      "Beijing/IMG_4467.JPG",
+      "Beijing/IMG_4482.JPG",
+      "Beijing/IMG_4491.JPG",
+      "Beijing/IMG_4494.JPG",
+      "Beijing/IMG_4503.JPG",
+      "Beijing/IMG_4517.JPG",
+      "Beijing/IMG_4567.JPG",
+      "Beijing/IMG_4618.JPG"
+    ]
+  },
+  "Nice": {
+    "label": "C\u00f4te d'Azur - Canon EOS R10",
+    "photos": [
+      "Nice/IMG_6183.JPG",
+      "Nice/IMG_6198.JPG",
+      "Nice/IMG_6232.JPG",
+      "Nice/IMG_6236.JPG",
+      "Nice/IMG_6298.JPG",
+      "Nice/IMG_6318.JPG",
+      "Nice/IMG_6361.JPG",
+      "Nice/IMG_6428.JPG",
+      "Nice/IMG_6589.JPG",
+      "Nice/IMG_6603.JPG",
+      "Nice/IMG_6641.JPG",
+      "Nice/IMG_6668.JPG",
+      "Nice/IMG_6703.JPG",
+      "Nice/IMG_6741.JPG",
+      "Nice/IMG_6746.JPG",
+      "Nice/IMG_6758.JPG",
+      "Nice/IMG_6773.JPG",
+      "Nice/IMG_6801.JPG",
+      "Nice/IMG_6812.JPG",
+      "Nice/IMG_6821.JPG",
+      "Nice/IMG_6908.JPG",
+      "Nice/IMG_6910.JPG",
+      "Nice/IMG_6916.JPG",
+      "Nice/IMG_6923.JPG",
+      "Nice/IMG_6927.JPG",
+      "Nice/IMG_6930.JPG",
+      "Nice/IMG_6931.JPG",
+      "Nice/IMG_6953.JPG",
+      "Nice/IMG_6965.JPG",
+      "Nice/IMG_6976.JPG",
+      "Nice/IMG_6984.JPG",
+      "Nice/IMG_6994.JPG",
+      "Nice/IMG_7001.JPG",
+      "Nice/IMG_7012.JPG",
+      "Nice/IMG_7024.JPG",
+      "Nice/IMG_7097.JPG",
+      "Nice/IMG_7103.JPG",
+      "Nice/IMG_7110.JPG",
+      "Nice/IMG_7126.JPG",
+      "Nice/IMG_7131.JPG",
+      "Nice/IMG_7139.JPG",
+      "Nice/IMG_7143.JPG",
+      "Nice/IMG_7170.JPG",
+      "Nice/IMG_7173.JPG",
+      "Nice/IMG_7218.JPG",
+      "Nice/IMG_7231.JPG",
+      "Nice/IMG_7241.JPG",
+      "Nice/IMG_7244.JPG",
+      "Nice/IMG_7258.JPG",
+      "Nice/IMG_7266.JPG",
+      "Nice/IMG_7278.JPG",
+      "Nice/IMG_7318.JPG",
+      "Nice/IMG_7359.JPG",
+      "Nice/IMG_7367.JPG",
+      "Nice/IMG_7386.JPG",
+      "Nice/IMG_7388.JPG",
+      "Nice/IMG_7426.JPG",
+      "Nice/IMG_7436.JPG",
+      "Nice/IMG_7439.JPG",
+      "Nice/IMG_7446.JPG",
+      "Nice/IMG_7455.JPG",
+      "Nice/IMG_7466.JPG",
+      "Nice/IMG_7468.JPG",
+      "Nice/IMG_7478.JPG",
+      "Nice/IMG_7482.JPG",
+      "Nice/IMG_7521.JPG",
+      "Nice/IMG_7526.JPG",
+      "Nice/IMG_7533.JPG",
+      "Nice/IMG_7536.JPG",
+      "Nice/IMG_7541.JPG",
+      "Nice/IMG_7549.JPG",
+      "Nice/IMG_7556.JPG",
+      "Nice/IMG_7559.JPG",
+      "Nice/IMG_7566.JPG",
+      "Nice/IMG_7567.JPG",
+      "Nice/IMG_7572.JPG",
+      "Nice/IMG_7579.JPG",
+      "Nice/IMG_7617.JPG",
+      "Nice/IMG_7658.JPG",
+      "Nice/IMG_7662.JPG",
+      "Nice/IMG_7692.JPG",
+      "Nice/IMG_7746.JPG",
+      "Nice/IMG_7753.JPG"
+    ]
+  },
+  "Shanghai": {
+    "label": "Shanghai - iPhone 16 Pro",
+    "photos": [
+      "Shanghai/IMG_3725.jpeg",
+      "Shanghai/IMG_3727.jpeg",
+      "Shanghai/IMG_3737.jpeg",
+      "Shanghai/IMG_3740.jpeg",
+      "Shanghai/IMG_3744.jpeg",
+      "Shanghai/IMG_3748.jpeg",
+      "Shanghai/IMG_3756.jpeg",
+      "Shanghai/IMG_3770.jpeg",
+      "Shanghai/IMG_3773.jpeg",
+      "Shanghai/IMG_3776.jpeg",
+      "Shanghai/IMG_3787.jpeg",
+      "Shanghai/IMG_3812.jpeg",
+      "Shanghai/IMG_3820.jpeg",
+      "Shanghai/IMG_3825.jpeg",
+      "Shanghai/IMG_3827.jpeg",
+      "Shanghai/IMG_3828.jpeg",
+      "Shanghai/IMG_3832.jpeg",
+      "Shanghai/IMG_3840.jpeg",
+      "Shanghai/IMG_3865.jpeg",
+      "Shanghai/IMG_3883.jpeg",
+      "Shanghai/IMG_3885.jpeg",
+      "Shanghai/IMG_3891.jpeg",
+      "Shanghai/IMG_3894.jpeg",
+      "Shanghai/IMG_3895.jpeg",
+      "Shanghai/IMG_3902.jpeg",
+      "Shanghai/IMG_3904.jpeg",
+      "Shanghai/IMG_3914.jpeg",
+      "Shanghai/IMG_3921.jpeg",
+      "Shanghai/IMG_3955.jpeg",
+      "Shanghai/IMG_3962.jpeg",
+      "Shanghai/IMG_3975.jpeg",
+      "Shanghai/IMG_3978.jpeg",
+      "Shanghai/IMG_3979.jpeg",
+      "Shanghai/IMG_3983.jpeg"
+    ]
+  },
+  "Sicily": {
+    "label": "Sicily - Canon EOS R10",
+    "photos": [
+      "Sicily/IMG_1952.JPG",
+      "Sicily/IMG_1964.JPG",
+      "Sicily/IMG_2011.JPG",
+      "Sicily/IMG_2026.JPG",
+      "Sicily/IMG_2071.JPG",
+      "Sicily/IMG_2123.JPG",
+      "Sicily/IMG_2194.JPG",
+      "Sicily/IMG_2215.JPG",
+      "Sicily/IMG_2232.JPG",
+      "Sicily/IMG_2274.JPG",
+      "Sicily/IMG_2304.JPG",
+      "Sicily/IMG_2313.JPG",
+      "Sicily/IMG_2323.JPG",
+      "Sicily/IMG_2378.JPG",
+      "Sicily/IMG_2379.JPG",
+      "Sicily/IMG_2577.JPG",
+      "Sicily/IMG_2626.JPG",
+      "Sicily/IMG_2685.JPG",
+      "Sicily/IMG_2738.JPG",
+      "Sicily/IMG_2752.JPG",
+      "Sicily/IMG_2754.JPG",
+      "Sicily/IMG_2782.JPG",
+      "Sicily/IMG_2851.JPG",
+      "Sicily/IMG_2866.JPG",
+      "Sicily/IMG_2962.JPG",
+      "Sicily/IMG_2987.JPG",
+      "Sicily/IMG_2990.JPG",
+      "Sicily/IMG_2992.JPG",
+      "Sicily/IMG_3002.JPG",
+      "Sicily/IMG_3023.JPG",
+      "Sicily/IMG_3117.JPG",
+      "Sicily/IMG_3123.JPG",
+      "Sicily/IMG_3160.JPG",
+      "Sicily/IMG_3236.JPG",
+      "Sicily/IMG_3329.JPG",
+      "Sicily/IMG_3337.JPG",
+      "Sicily/IMG_3364.JPG",
+      "Sicily/IMG_3406.JPG",
+      "Sicily/IMG_3449.JPG",
+      "Sicily/IMG_3503.JPG",
+      "Sicily/IMG_3524.JPG",
+      "Sicily/IMG_3571.JPG",
+      "Sicily/IMG_3593.JPG",
+      "Sicily/IMG_3597.JPG",
+      "Sicily/IMG_3614.JPG",
+      "Sicily/IMG_3617.JPG",
+      "Sicily/IMG_3648.JPG",
+      "Sicily/IMG_3649.JPG",
+      "Sicily/IMG_3663.JPG",
+      "Sicily/IMG_3704.JPG",
+      "Sicily/IMG_3719.JPG",
+      "Sicily/IMG_3722.JPG",
+      "Sicily/IMG_3725.JPG",
+      "Sicily/IMG_3737.JPG",
+      "Sicily/IMG_3746.JPG",
+      "Sicily/IMG_3748.JPG",
+      "Sicily/IMG_3752.JPG",
+      "Sicily/IMG_3753.JPG",
+      "Sicily/IMG_3759.JPG",
+      "Sicily/IMG_3761.JPG",
+      "Sicily/IMG_3766.JPG",
+      "Sicily/IMG_3771.JPG",
+      "Sicily/IMG_3810.JPG",
+      "Sicily/IMG_3872.JPG",
+      "Sicily/IMG_3922.JPG",
+      "Sicily/IMG_3930.JPG",
+      "Sicily/IMG_3935.JPG",
+      "Sicily/IMG_3938.JPG",
+      "Sicily/IMG_3960.JPG",
+      "Sicily/IMG_3964.JPG",
+      "Sicily/IMG_3966.JPG",
+      "Sicily/IMG_3971.JPG",
+      "Sicily/IMG_3984.JPG",
+      "Sicily/IMG_3989.JPG",
+      "Sicily/IMG_4010.JPG",
+      "Sicily/IMG_4012.JPG",
+      "Sicily/IMG_4019.JPG",
+      "Sicily/IMG_4030.JPG",
+      "Sicily/IMG_4042.JPG",
+      "Sicily/IMG_4058.JPG",
+      "Sicily/IMG_4062.JPG",
+      "Sicily/IMG_4097.JPG",
+      "Sicily/IMG_4101.JPG",
+      "Sicily/IMG_4127.JPG",
+      "Sicily/IMG_4134.JPG",
+      "Sicily/IMG_4142.JPG",
+      "Sicily/IMG_4156.JPG",
+      "Sicily/IMG_4159.JPG",
+      "Sicily/IMG_4162.JPG",
+      "Sicily/IMG_4164.JPG",
+      "Sicily/IMG_4166.JPG",
+      "Sicily/IMG_4171.JPG",
+      "Sicily/IMG_4172.JPG",
+      "Sicily/IMG_4185.JPG",
+      "Sicily/IMG_4201.JPG",
+      "Sicily/IMG_4205.JPG",
+      "Sicily/IMG_4209.JPG",
+      "Sicily/IMG_4237.JPG",
+      "Sicily/IMG_4248.JPG",
+      "Sicily/IMG_4249.JPG"
+    ]
+  }
 };
-    const titleEl = document.getElementById("current-title");
     const selectEl = document.getElementById("album-select");
     const gallery = document.getElementById("gallery");
-    const albumNames = Object.keys(albums);
+    const albumKeys = Object.keys(albums);
 
-    albumNames.forEach(name => {
+    albumKeys.forEach(key => {
       const option = document.createElement("option");
-      option.value = name;
-      option.textContent = name;
+      option.value = key;
+      option.textContent = albums[key].label;
       selectEl.appendChild(option);
     });
 
-    function loadAlbum(name, scrollToTop = false) {
-      if (!albums[name]) return;
-      titleEl.textContent = name;
-      document.title = `${name} — Photo Gallery`;
-      selectEl.value = name;
+    function loadAlbum(key, scrollToTop = false) {
+      if (!albums[key]) return;
+      const { label, photos } = albums[key];
+      document.title = `${label} — Photo Gallery`;
+      selectEl.value = key;
 
       gallery.innerHTML = "";
-      albums[name].forEach(src => {
+      photos.forEach(src => {
         const img = document.createElement("img");
         img.src = src;
         img.alt = src;
@@ -286,7 +337,7 @@
         gallery.appendChild(img);
       });
 
-      history.replaceState(null, "", "#" + encodeURIComponent(name));
+      history.replaceState(null, "", "#" + encodeURIComponent(key));
       if (scrollToTop) {
         window.scrollTo({ top: 0, behavior: "instant" });
       }
@@ -297,7 +348,7 @@
     });
 
     const initial = decodeURIComponent(location.hash.slice(1));
-    loadAlbum(albums[initial] ? initial : albumNames[0], false);
+    loadAlbum(albums[initial] ? initial : albumKeys[0], false);
   </script>
 </body>
 </html>
