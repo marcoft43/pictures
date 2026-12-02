@@ -3,6 +3,7 @@ import os
 
 LABELS = {
     "Beijing": "Beijing - Canon EOS R10",
+    "Nice": "Côte d'Azur - Canon EOS R10",
     "Dresden": "Dresden - Canon EOS R10",
     "Dusseldorf": "Düsseldorf - Canon EOS R10",
     "Garmisch": "Garmisch - Canon EOS R10",
@@ -10,7 +11,6 @@ LABELS = {
     "Koln": "Köln - Canon EOS R10",
     "Milan": "Milan - Canon EOS R10",
     "Muenchen": "München - Canon EOS R10",
-    "Nice": "Côte d'Azur - Canon EOS R10",
     "Potsdam": "Potsdam - Canon EOS R10",
     "Poznan": "Poznan - Canon EOS R10",
     "Praha": "Praha - Canon EOS R10",
