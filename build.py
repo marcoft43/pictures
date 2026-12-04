@@ -3,24 +3,34 @@ import os
 
 LABELS = {
     "Beijing": "Beijing - Canon EOS R10",
-    "Nice": "Côte d'Azur - Canon EOS R10",
+    "Berlin": "Berlin - Canon EOS R10",
+    "Cleveland": "Cleveland - iPhone 13",
+    "Columbus": "Columbus - iPhone 13",
+    "Cote_d'Azur": "Côte d'Azur - Canon EOS R10",
     "Dresden": "Dresden - Canon EOS R10",
     "Dusseldorf": "Düsseldorf - Canon EOS R10",
     "Garmisch": "Garmisch - Canon EOS R10",
+    "HK": "Hong Kong - Canon EOS R10",
     "Karlovy Vary": "Karlovy Vary - Canon EOS R10",
     "Koln": "Köln - Canon EOS R10",
+    "LA": "Los Angeles - iPhone 13",
     "Milan": "Milan - Canon EOS R10",
     "Muenchen": "München - Canon EOS R10",
+    "NYC": "New York City - iPhone 13",
     "Potsdam": "Potsdam - Canon EOS R10",
     "Poznan": "Poznan - Canon EOS R10",
     "Praha": "Praha - Canon EOS R10",
+    "Rugen": "Rügen - Canon EOS R10",
+    "Sachsische_Schweiz": "Sächsische Schweiz - Canon EOS R10",
     "Shanghai": "Shanghai - iPhone 16 Pro",
     "Sicily": "Sicily - Canon EOS R10",
     "Turin": "Turin - Canon EOS R10",
     "Venice": "Venice - Canon EOS R10",
+    "Verona": "Verona - Canon EOS R10",
     "Wernigerode": "Wernigerode - Canon EOS R10",
     "Wien": "Wien - Canon EOS R10",
     "Wuhan": "Wuhan - Canon EOS R10",
+    "Wuhan-13": "Wuhan - iPhone 13"
 }
 
 IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".gif", ".webp", ".avif")
