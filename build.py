@@ -1,73 +1,74 @@
 import json
 import os
 
-LABELS = {
-    "Barcelona": "Barcelona - iPhone 13",
-    "Beijing": "Beijing - Canon EOS R10",
-    "Berlin": "Berlin - Canon EOS R10",
-    "Bologna": "Bologna - iPhone 13",
-    "Chicago": "Chicago - iPhone 7",
-    "Cleveland": "Cleveland, OH - iPhone 7",
-    "Columbus": "Columbus, OH - iPhone 7",
-    "Cote_d'Azur": "Côte d'Azur - Canon EOS R10",
-    "Dresden": "Dresden - Canon EOS R10",
-    "Dusseldorf": "Düsseldorf - Canon EOS R10",
-    "Florence": "Firenze - iPhone 13",
-    "Fort_Lauderdale": "Fort Lauderdale, FL - iPhone 7",
-    "Garmisch": "Garmisch - Canon EOS R10",
-    "Hannover": "Hannover - iPhone 13",
-    "Helsinki": "Helsinki - iPhone 13",
-    "HK": "Hong Kong - Canon EOS R10",
-    "Houston": "Houston - iPhone 7",
-    "Ingolstadt": "Ingolstadt - iPhone 13",
-    "Karlovy Vary": "Karlovy Vary - Canon EOS R10",
-    "Koln": "Köln - Canon EOS R10",
-    "LA": "Los Angeles - iPhone 7",
-    "Madison": "Madison, WI - iPhone 7",
-    "Milan": "Milano - Canon EOS R10",
-    "Muenchen": "München - Canon EOS R10",
-    "Nuremberg": "Nürnberg - iPhone 13",
-    "NYC": "New York City - iPhone 7",
-    "Palermo": "Palermo - iPhone 13",
-    "Pisa": "Pisa - iPhone 13",
-    "Potsdam": "Potsdam - Canon EOS R10",
-    "Poznan": "Poznan - Canon EOS R10",
-    "Praha": "Praha - Canon EOS R10",
-    "Praha_13": "Praha - iPhone 13",
-    "Rugen": "Rügen - Canon EOS R10",
-    "Sachsische_Schweiz": "Sächsische Schweiz - Canon EOS R10",
-    "Shanghai": "Shanghai - iPhone 16 Pro",
-    "Sicily": "Sicily - Canon EOS R10",
-    "Sicily_13": "Sicily - iPhone 13",
-    "Stuttgart": "Stuttgart - iPhone 13",
-    "Tallinn": "Tallinn - iPhone 13",
-    "Turin": "Torino - Canon EOS R10",
-    "Venice": "Venezia - Canon EOS R10",
-    "Verona": "Verona - Canon EOS R10",
-    "Wernigerode": "Wernigerode - Canon EOS R10",
-    "Wien": "Wien - Canon EOS R10",
-    "Wien_13": "Wien - iPhone 13",
-    "Williamsburg": "Williamsburg, VA - iPhone 7",
-    "Wuhan": "Wuhan - Canon EOS R10",
-    "Wuhan_7": "Wuhan - iPhone 7",
-    "Zurich": "Zürich - iPhone 13"
-}
-
 IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".gif", ".webp", ".avif")
 
+CITY_NAMES = {
+    "Cote_d'Azur": "Côte d'Azur",
+    "Koln": "Köln",
+    "Muenchen": "München",
+    "Beijing": "Beijing 北京",
+    "Shanghai": "Shanghai 上海",
+    "HK": "Hong Kong 香港",
+    "Wuhan": "Wuhan 武汉",
+    "Rugen": "Rügen",
+    "Sachsische_Schweiz": "Sächsische Schweiz",
+    "Dusseldorf": "Düsseldorf",
+    "NYC": "New York City",
+    "LA": "Los Angeles",
+    "Zurich": "Zürich",
+    "Fort_Lauderdale": "Fort Lauderdale, FL",
+    "Williamsburg": "Williamsburg, VA",
+    "Madison": "Madison, WI",
+    "Nuremberg": "Nürnberg"
+}
+
+SUBFOLDER_SECTIONS = [
+    ("camera", "From Canon EOS R10"),
+    ("iphone_7", "From iPhone 7"),
+    ("iphone_13", "From iPhone 13"),
+    ("iphone_16", "From iPhone 16 Pro"),
+]
+
+VALID_SUBFOLDERS = {key for key, _ in SUBFOLDER_SECTIONS if key != "camera"}
+
+def collect_images(folder_path: str):
+    return [
+        f"{folder_path}/{f}".replace(os.sep, "/")
+        for f in sorted(os.listdir(folder_path))
+        if not f.startswith(".")
+        and os.path.isfile(os.path.join(folder_path, f))
+        and f.lower().endswith(IMAGE_EXTS)
+    ]
+
 albums = {}
+
 for entry in sorted(os.listdir(".")):
-    if os.path.isdir(entry) and not entry.startswith("."):
-        files = [
-            f"{entry}/{f}"
-            for f in sorted(os.listdir(entry))
-            if not f.startswith(".") and f.lower().endswith(IMAGE_EXTS)
-        ]
-        if files:
-            albums[entry] = {
-                "label": LABELS.get(entry, entry),
-                "photos": files,
-            }
+    if not os.path.isdir(entry) or entry.startswith("."):
+        continue
+
+    display_name = CITY_NAMES.get(entry, entry)
+    buckets = {
+        "camera": collect_images(entry),
+        "iphone_7": [],
+        "iphone_13": [],
+        "iphone_16": [],
+    }
+
+    for sub in sorted(os.listdir(entry)):
+        sub_path = os.path.join(entry, sub)
+        if os.path.isdir(sub_path) and not sub.startswith(".") and sub in VALID_SUBFOLDERS:
+            buckets[sub].extend(collect_images(sub_path))
+
+    if any(buckets.values()):
+        albums[entry] = {
+            "label": display_name,
+            "sections": [
+                {"caption": caption, "photos": buckets[key]}
+                for key, caption in SUBFOLDER_SECTIONS
+                if buckets[key]
+            ],
+        }
 
 html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -78,7 +79,7 @@ html = f"""<!DOCTYPE html>
   <style>
     body {{
       margin: 0;
-      padding: 0 16px 24px;
+      padding: 0 16px 32px;
       font-family: system-ui, sans-serif;
       background: #111;
       color: #eee;
@@ -91,7 +92,7 @@ html = f"""<!DOCTYPE html>
       align-items: center;
       justify-content: flex-start;
       padding: 14px 16px;
-      margin: 0 -16px 20px;
+      margin: 0 -16px 24px;
       background: rgba(17, 17, 17, 0.92);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
@@ -111,6 +112,17 @@ html = f"""<!DOCTYPE html>
     .album-select:focus {{
       outline: 2px solid #666;
       outline-offset: 2px;
+    }}
+    .source-caption {{
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: #b5b5b5;
+      margin: 28px 0 16px;
+    }}
+    .source-caption:first-child {{
+      margin-top: 4px;
     }}
     .grid {{
       column-width: 280px;
@@ -152,10 +164,10 @@ html = f"""<!DOCTYPE html>
 </head>
 <body>
   <header class="sticky-header">
-    <select class="album-select" id="album-select" aria-label="Choose album"></select>
+    <select class="album-select" id="album-select" aria-label="Choose city"></select>
   </header>
 
-  <div class="grid" id="gallery"></div>
+  <main id="gallery"></main>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full screen photo">
     <img id="lightbox-img" src="" alt="" />
@@ -167,12 +179,12 @@ html = f"""<!DOCTYPE html>
     const gallery = document.getElementById("gallery");
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightbox-img");
-    const albumKeys = Object.keys(albums);
+    const cityKeys = Object.keys(albums);
 
-    albumKeys.forEach(key => {{
+    cityKeys.forEach(city => {{
       const option = document.createElement("option");
-      option.value = key;
-      option.textContent = albums[key].label;
+      option.value = city;
+      option.textContent = albums[city].label;
       selectEl.appendChild(option);
     }});
 
@@ -187,30 +199,46 @@ html = f"""<!DOCTYPE html>
       lightboxImg.src = "";
     }}
 
-    function loadAlbum(key, scrollToTop = false) {{
-      if (!albums[key]) return;
-      const {{ label, photos }} = albums[key];
-      document.title = `${{label}} — Photo Gallery`;
-      selectEl.value = key;
+    function appendSection(captionText, photos) {{
+      if (!photos || photos.length === 0) return;
 
-      gallery.innerHTML = "";
+      const caption = document.createElement("div");
+      caption.className = "source-caption";
+      caption.textContent = captionText;
+      gallery.appendChild(caption);
+
+      const grid = document.createElement("div");
+      grid.className = "grid";
+
       photos.forEach(src => {{
         const img = document.createElement("img");
         img.src = src;
         img.alt = src;
         img.loading = "lazy";
         img.addEventListener("click", () => openLightbox(src));
-        gallery.appendChild(img);
+        grid.appendChild(img);
       }});
 
-      history.replaceState(null, "", "#" + encodeURIComponent(key));
+      gallery.appendChild(grid);
+    }}
+
+    function loadCity(city, scrollToTop = false) {{
+      if (!albums[city]) return;
+      const data = albums[city];
+      document.title = `${{data.label}} — Photo Gallery`;
+      selectEl.value = city;
+
+      gallery.innerHTML = "";
+      data.sections.forEach(sec => appendSection(sec.caption, sec.photos));
+
+      history.replaceState(null, "", "#" + encodeURIComponent(city));
       if (scrollToTop) {{
         window.scrollTo({{ top: 0, behavior: "instant" }});
       }}
     }}
 
     selectEl.addEventListener("change", () => {{
-      loadAlbum(selectEl.value, true);
+      loadCity(selectEl.value, true);
     }});
 
     lightbox.addEventListener("click", closeLightbox);
@@ -221,7 +249,7 @@ html = f"""<!DOCTYPE html>
     }});
 
     const initial = decodeURIComponent(location.hash.slice(1));
-    loadAlbum(albums[initial] ? initial : albumKeys[0], false);
+    loadCity(albums[initial] ? initial : cityKeys[0], false);
   </script>
 </body>
 </html>
@@ -230,4 +258,6 @@ html = f"""<!DOCTYPE html>
 with open("index.html", "w", encoding="utf-8") as f:
     f.write(html)
 
-print("Updated index.html:", {k: len(v["photos"]) for k, v in albums.items()})
+for city, data in albums.items():
+    summary = ", ".join(f"{s['caption'].replace('From ', '')}: {len(s['photos'])}" for s in data["sections"])
+    print(f"{city} ({data['label']}): {summary}")
