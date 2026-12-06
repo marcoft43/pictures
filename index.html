@@ -52,6 +52,30 @@
       display: block;
       margin-bottom: 16px;
       break-inside: avoid;
+      cursor: pointer;
+    }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0, 0, 0, 0.95);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      cursor: zoom-out;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 6px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
     }
   </style>
 </head>
@@ -62,8 +86,36 @@
 
   <div class="grid" id="gallery"></div>
 
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full screen photo">
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
   <script>
     const albums = {
+  "Barcelona": {
+    "label": "Barcelona - iPhone 13",
+    "photos": [
+      "Barcelona/IMG_6212.jpeg",
+      "Barcelona/IMG_6214.jpeg",
+      "Barcelona/IMG_6303.jpeg",
+      "Barcelona/IMG_6316.jpeg",
+      "Barcelona/IMG_6349.jpeg",
+      "Barcelona/IMG_6764.jpeg",
+      "Barcelona/IMG_6768.jpeg",
+      "Barcelona/IMG_6870.jpeg",
+      "Barcelona/IMG_6914.jpeg",
+      "Barcelona/IMG_6985.jpeg",
+      "Barcelona/IMG_6995.jpeg",
+      "Barcelona/IMG_7073.jpeg",
+      "Barcelona/IMG_7079.jpeg",
+      "Barcelona/IMG_7080.jpeg",
+      "Barcelona/IMG_7084.jpeg",
+      "Barcelona/IMG_7137.jpeg",
+      "Barcelona/IMG_7237.jpeg",
+      "Barcelona/IMG_7338.jpeg",
+      "Barcelona/IMG_7412.jpeg"
+    ]
+  },
   "Beijing": {
     "label": "Beijing - Canon EOS R10",
     "photos": [
@@ -90,14 +142,46 @@
       "Berlin/IMG_7839.JPG"
     ]
   },
-  "Cleveland": {
-    "label": "Cleveland - iPhone 13",
+  "Bologna": {
+    "label": "Bologna - iPhone 13",
     "photos": [
-      "Cleveland/IMG_4400.JPG"
+      "Bologna/IMG_4603.jpeg",
+      "Bologna/IMG_4628.jpeg",
+      "Bologna/IMG_4633.jpeg",
+      "Bologna/IMG_4641.jpeg",
+      "Bologna/IMG_4642.jpeg"
+    ]
+  },
+  "Chicago": {
+    "label": "Chicago - iPhone 7",
+    "photos": [
+      "Chicago/IMG_2875.jpeg",
+      "Chicago/IMG_2887.jpeg",
+      "Chicago/IMG_3037.jpeg",
+      "Chicago/IMG_3098.jpeg",
+      "Chicago/IMG_3107.jpeg",
+      "Chicago/IMG_3160.jpeg",
+      "Chicago/IMG_3218.jpeg",
+      "Chicago/IMG_3520.jpeg",
+      "Chicago/IMG_3536.jpeg",
+      "Chicago/IMG_3572.jpeg",
+      "Chicago/IMG_3654.jpeg",
+      "Chicago/IMG_9962.jpg"
+    ]
+  },
+  "Cleveland": {
+    "label": "Cleveland, OH - iPhone 7",
+    "photos": [
+      "Cleveland/IMG_4400.JPG",
+      "Cleveland/IMG_5015.jpeg",
+      "Cleveland/IMG_5196.jpeg",
+      "Cleveland/IMG_5310.jpeg",
+      "Cleveland/IMG_5596.jpeg",
+      "Cleveland/IMG_7787.jpeg"
     ]
   },
   "Columbus": {
-    "label": "Columbus - iPhone 13",
+    "label": "Columbus, OH - iPhone 7",
     "photos": [
       "Columbus/IMG_0017.jpeg",
       "Columbus/IMG_0026.jpeg",
@@ -235,6 +319,34 @@
       "Dusseldorf/IMG_0398.JPG"
     ]
   },
+  "Florence": {
+    "label": "Firenze - iPhone 13",
+    "photos": [
+      "Florence/IMG_4685.jpeg",
+      "Florence/IMG_4721.jpeg",
+      "Florence/IMG_4826.jpeg",
+      "Florence/IMG_4910.jpeg",
+      "Florence/IMG_5015.JPG",
+      "Florence/IMG_5266.jpeg",
+      "Florence/IMG_5434.jpeg",
+      "Florence/IMG_5441.jpeg",
+      "Florence/IMG_5596.jpeg",
+      "Florence/IMG_5600.jpeg",
+      "Florence/IMG_5716.jpeg",
+      "Florence/IMG_5805.jpeg",
+      "Florence/IMG_5902.JPG",
+      "Florence/IMG_5921.jpeg"
+    ]
+  },
+  "Fort_Lauderdale": {
+    "label": "Fort Lauderdale, FL - iPhone 7",
+    "photos": [
+      "Fort_Lauderdale/IMG_5899.jpeg",
+      "Fort_Lauderdale/IMG_5916.jpeg",
+      "Fort_Lauderdale/IMG_5922.jpeg",
+      "Fort_Lauderdale/IMG_5929.JPG"
+    ]
+  },
   "Garmisch": {
     "label": "Garmisch - Canon EOS R10",
     "photos": [
@@ -283,6 +395,50 @@
       "HK/IMG_2800.JPG"
     ]
   },
+  "Hannover": {
+    "label": "Hannover - iPhone 13",
+    "photos": [
+      "Hannover/IMG_6434.jpeg",
+      "Hannover/IMG_6452.jpeg",
+      "Hannover/IMG_6501.jpeg",
+      "Hannover/IMG_6533.jpeg",
+      "Hannover/IMG_6563.jpeg",
+      "Hannover/IMG_6586.jpeg",
+      "Hannover/IMG_6603.jpeg",
+      "Hannover/IMG_6662.jpeg"
+    ]
+  },
+  "Helsinki": {
+    "label": "Helsinki - iPhone 13",
+    "photos": [
+      "Helsinki/IMG_5538.jpeg",
+      "Helsinki/IMG_5561.jpeg",
+      "Helsinki/IMG_5567.jpeg",
+      "Helsinki/IMG_5569.jpeg",
+      "Helsinki/IMG_5575.jpeg",
+      "Helsinki/IMG_5581.jpeg",
+      "Helsinki/IMG_5597.jpeg",
+      "Helsinki/IMG_5618.jpeg"
+    ]
+  },
+  "Houston": {
+    "label": "Houston - iPhone 7",
+    "photos": [
+      "Houston/IMG_1265.jpeg",
+      "Houston/IMG_1972.jpeg",
+      "Houston/IMG_2102.jpeg",
+      "Houston/IMG_2604.jpeg",
+      "Houston/IMG_2634.jpeg",
+      "Houston/IMG_2775.jpeg"
+    ]
+  },
+  "Ingolstadt": {
+    "label": "Ingolstadt - iPhone 13",
+    "photos": [
+      "Ingolstadt/IMG_0213.jpeg",
+      "Ingolstadt/IMG_0222.jpeg"
+    ]
+  },
   "Karlovy Vary": {
     "label": "Karlovy Vary - Canon EOS R10",
     "photos": [
@@ -313,7 +469,7 @@
     ]
   },
   "LA": {
-    "label": "Los Angeles - iPhone 13",
+    "label": "Los Angeles - iPhone 7",
     "photos": [
       "LA/IMG_7128.jpeg",
       "LA/IMG_7156.jpeg",
@@ -323,8 +479,18 @@
       "LA/IMG_7268.jpeg"
     ]
   },
+  "Madison": {
+    "label": "Madison, WI - iPhone 7",
+    "photos": [
+      "Madison/IMG_0444.jpeg",
+      "Madison/IMG_0491.jpeg",
+      "Madison/IMG_0535.jpeg",
+      "Madison/IMG_0570.jpeg",
+      "Madison/IMG_0603.jpeg"
+    ]
+  },
   "Milan": {
-    "label": "Milan - Canon EOS R10",
+    "label": "Milano - Canon EOS R10",
     "photos": [
       "Milan/IMG_8179.JPG",
       "Milan/IMG_8196.JPG",
@@ -365,7 +531,7 @@
     ]
   },
   "NYC": {
-    "label": "New York City - iPhone 13",
+    "label": "New York City - iPhone 7",
     "photos": [
       "NYC/IMG_9318.jpg",
       "NYC/IMG_9356.jpg",
@@ -375,6 +541,32 @@
       "NYC/IMG_9713.jpg",
       "NYC/IMG_9716.jpg",
       "NYC/IMG_9926.jpg"
+    ]
+  },
+  "Nuremberg": {
+    "label": "N\u00fcrnberg - iPhone 13",
+    "photos": [
+      "Nuremberg/IMG_3750.jpeg",
+      "Nuremberg/IMG_3774.jpeg",
+      "Nuremberg/IMG_3814.jpeg",
+      "Nuremberg/IMG_5375.jpeg"
+    ]
+  },
+  "Palermo": {
+    "label": "Palermo - iPhone 13",
+    "photos": [
+      "Palermo/IMG_2351.jpeg",
+      "Palermo/IMG_2363.jpeg",
+      "Palermo/IMG_2368.jpeg",
+      "Palermo/IMG_2371.jpeg"
+    ]
+  },
+  "Pisa": {
+    "label": "Pisa - iPhone 13",
+    "photos": [
+      "Pisa/IMG_6020.jpeg",
+      "Pisa/IMG_6036.jpeg",
+      "Pisa/IMG_6044.jpeg"
     ]
   },
   "Potsdam": {
@@ -418,6 +610,31 @@
       "Praha/IMG_9102.JPG",
       "Praha/IMG_9109.JPG",
       "Praha/IMG_9252.JPG"
+    ]
+  },
+  "Praha_13": {
+    "label": "Praha - iPhone 13",
+    "photos": [
+      "Praha_13/IMG_1881.jpeg",
+      "Praha_13/IMG_1891.jpeg",
+      "Praha_13/IMG_1918.jpeg",
+      "Praha_13/IMG_2091.jpeg",
+      "Praha_13/IMG_2143.jpeg",
+      "Praha_13/IMG_2158.JPG",
+      "Praha_13/IMG_2165.jpeg",
+      "Praha_13/IMG_2174.jpeg",
+      "Praha_13/IMG_2193.jpeg",
+      "Praha_13/IMG_4373.jpeg",
+      "Praha_13/IMG_4380.jpeg",
+      "Praha_13/IMG_4417.jpeg",
+      "Praha_13/IMG_4430.jpeg",
+      "Praha_13/IMG_4465.jpeg",
+      "Praha_13/IMG_4471.jpeg",
+      "Praha_13/IMG_4472.jpeg",
+      "Praha_13/IMG_4480.jpeg",
+      "Praha_13/IMG_4499.jpeg",
+      "Praha_13/IMG_4527.jpeg",
+      "Praha_13/IMG_4559.jpeg"
     ]
   },
   "Rugen": {
@@ -488,6 +705,7 @@
   "Sicily": {
     "label": "Sicily - Canon EOS R10",
     "photos": [
+      "Sicily/Catania_Vermut.jpg",
       "Sicily/IMG_1952.JPG",
       "Sicily/IMG_1964.JPG",
       "Sicily/IMG_2011.JPG",
@@ -590,8 +808,70 @@
       "Sicily/IMG_4249.JPG"
     ]
   },
+  "Sicily_13": {
+    "label": "Sicily - iPhone 13",
+    "photos": [
+      "Sicily_13/IMG_2391.jpeg",
+      "Sicily_13/IMG_2419.jpeg",
+      "Sicily_13/IMG_2422.jpeg",
+      "Sicily_13/IMG_2583.jpeg",
+      "Sicily_13/IMG_2623.jpeg",
+      "Sicily_13/IMG_2625.jpeg",
+      "Sicily_13/IMG_2652.jpeg",
+      "Sicily_13/IMG_2672.jpeg",
+      "Sicily_13/IMG_2738.jpeg",
+      "Sicily_13/IMG_2790.jpeg",
+      "Sicily_13/IMG_2812.jpeg",
+      "Sicily_13/IMG_2813.jpeg",
+      "Sicily_13/IMG_2954.jpeg",
+      "Sicily_13/IMG_2994.jpeg",
+      "Sicily_13/IMG_2997.jpeg",
+      "Sicily_13/IMG_3021.jpeg",
+      "Sicily_13/IMG_3052.jpeg",
+      "Sicily_13/IMG_3166.jpeg",
+      "Sicily_13/IMG_3172.jpeg",
+      "Sicily_13/IMG_3266.jpeg",
+      "Sicily_13/IMG_3282.jpeg",
+      "Sicily_13/IMG_3385.jpeg",
+      "Sicily_13/IMG_3456.jpeg",
+      "Sicily_13/IMG_3499.jpeg",
+      "Sicily_13/IMG_3518.jpeg",
+      "Sicily_13/IMG_3528.jpeg"
+    ]
+  },
+  "Stuttgart": {
+    "label": "Stuttgart - iPhone 13",
+    "photos": [
+      "Stuttgart/IMG_1176.jpeg",
+      "Stuttgart/IMG_1319.jpeg",
+      "Stuttgart/IMG_1783.jpeg"
+    ]
+  },
+  "Tallinn": {
+    "label": "Tallinn - iPhone 13",
+    "photos": [
+      "Tallinn/IMG_5359.jpeg",
+      "Tallinn/IMG_5363.jpeg",
+      "Tallinn/IMG_5389.jpeg",
+      "Tallinn/IMG_5395.jpeg",
+      "Tallinn/IMG_5412.jpeg",
+      "Tallinn/IMG_5420.jpeg",
+      "Tallinn/IMG_5647.jpeg",
+      "Tallinn/IMG_5655.jpeg",
+      "Tallinn/IMG_5664.jpeg",
+      "Tallinn/IMG_5672.jpeg",
+      "Tallinn/IMG_5695.jpeg",
+      "Tallinn/IMG_5756.jpeg",
+      "Tallinn/IMG_5764.jpeg",
+      "Tallinn/IMG_5815.jpeg",
+      "Tallinn/IMG_5828.jpeg",
+      "Tallinn/IMG_5855.jpeg",
+      "Tallinn/Tallinn_K.jpg",
+      "Tallinn/Tallinn_V.jpg"
+    ]
+  },
   "Turin": {
-    "label": "Turin - Canon EOS R10",
+    "label": "Torino - Canon EOS R10",
     "photos": [
       "Turin/IMG_8420.JPG",
       "Turin/IMG_8429.JPG",
@@ -607,7 +887,7 @@
     ]
   },
   "Venice": {
-    "label": "Venice - Canon EOS R10",
+    "label": "Venezia - Canon EOS R10",
     "photos": [
       "Venice/IMG_3163.JPG",
       "Venice/IMG_3165.JPG",
@@ -688,6 +968,29 @@
       "Wien/IMG_1658.JPG"
     ]
   },
+  "Wien_13": {
+    "label": "Wien - iPhone 13",
+    "photos": [
+      "Wien_13/IMG_3581.jpeg",
+      "Wien_13/IMG_3594.jpeg",
+      "Wien_13/IMG_3606.jpeg",
+      "Wien_13/IMG_3609.jpeg",
+      "Wien_13/IMG_3619.jpeg"
+    ]
+  },
+  "Williamsburg": {
+    "label": "Williamsburg, VA - iPhone 7",
+    "photos": [
+      "Williamsburg/IMG_3482.jpeg",
+      "Williamsburg/IMG_3484.jpeg",
+      "Williamsburg/IMG_3485.jpeg",
+      "Williamsburg/IMG_3488.jpeg",
+      "Williamsburg/IMG_3502.jpeg",
+      "Williamsburg/IMG_3518.jpeg",
+      "Williamsburg/IMG_3644.jpeg",
+      "Williamsburg/IMG_3651.jpeg"
+    ]
+  },
   "Wuhan": {
     "label": "Wuhan - Canon EOS R10",
     "photos": [
@@ -696,17 +999,27 @@
       "Wuhan/R_IMG_4899.JPG"
     ]
   },
-  "Wuhan-13": {
-    "label": "Wuhan - iPhone 13",
+  "Wuhan_7": {
+    "label": "Wuhan - iPhone 7",
     "photos": [
-      "Wuhan-13/IMG_4307.jpeg",
-      "Wuhan-13/IMG_4322.jpeg",
-      "Wuhan-13/IMG_4328.jpeg"
+      "Wuhan_7/IMG_4307.jpeg",
+      "Wuhan_7/IMG_4322.jpeg",
+      "Wuhan_7/IMG_4328.jpeg"
+    ]
+  },
+  "Zurich": {
+    "label": "Z\u00fcrich - iPhone 13",
+    "photos": [
+      "Zurich/IMG_4895.jpeg",
+      "Zurich/IMG_4952.jpeg",
+      "Zurich/IMG_4969.jpeg"
     ]
   }
 };
     const selectEl = document.getElementById("album-select");
     const gallery = document.getElementById("gallery");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
     const albumKeys = Object.keys(albums);
 
     albumKeys.forEach(key => {
@@ -715,6 +1028,17 @@
       option.textContent = albums[key].label;
       selectEl.appendChild(option);
     });
+
+    function openLightbox(src) {
+      lightboxImg.src = src;
+      lightboxImg.alt = src;
+      lightbox.classList.add("open");
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightboxImg.src = "";
+    }
 
     function loadAlbum(key, scrollToTop = false) {
       if (!albums[key]) return;
@@ -728,6 +1052,7 @@
         img.src = src;
         img.alt = src;
         img.loading = "lazy";
+        img.addEventListener("click", () => openLightbox(src));
         gallery.appendChild(img);
       });
 
@@ -739,6 +1064,13 @@
 
     selectEl.addEventListener("change", () => {
       loadAlbum(selectEl.value, true);
+    });
+
+    lightbox.addEventListener("click", closeLightbox);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && lightbox.classList.contains("open")) {
+        closeLightbox();
+      }
     });
 
     const initial = decodeURIComponent(location.hash.slice(1));
